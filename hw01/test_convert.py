@@ -26,7 +26,19 @@ from convert import convert
     ("7 ac", "304920.00 sqft"),
     ("1000 sqft", "0.02 ac"),
     ("10000 sqft", "0.23 ac"),
-    ("50000 sqft", "1.15 ac")
+    ("50000 sqft", "1.15 ac"),
+
+    # 1 edge cases for each conversion 
+    ("0 lbs", "0.00 kg"),
+    ("0 kg", "0.00 lbs"),
+    ("0 F", "-17.78 C"),
+    ("0 C", "32.00 F"),
+    ("0 ft", "0.00 m"),
+    ("0 m", "0.00 ft"),
+    ("0 ac", "0.00 sqft"),
+    ("0 sqft", "0.00 ac")
+
+
 
 
 ])
