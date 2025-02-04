@@ -9,11 +9,11 @@ def convert(string):
     elif unit == 'kg':
         num /= 0.453592
         return f"{num:.2f} lbs"
-    elif unit == 'F':
+    elif unit == 'f':
         num = ((num -32) * (5/9))
         return f"{num:.2f} C"
-    elif unit == 'C':
-        num = (num * (5/9) + 32)
+    elif unit == 'c':
+        num = ((num * (9/5)) + 32)
         return f"{num:.2f} F"
     elif unit == 'ft':
         num *= .3048
