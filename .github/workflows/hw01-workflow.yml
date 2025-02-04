@@ -1,0 +1,42 @@
+name: HW01 Workflow
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "hw01/**"
+
+jobs:
+  build:
+    runs-on: self-hosted  
+
+    strategy:
+      matrix:
+        python-version: ["3.11"]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pylint
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run Pylint
+        run: |
+          pylint $(git ls-files "hw01/*.py")
+
+      - name: Run Pytest
+        run: |
+          python -m pytest test_convert.py --maxfail=5 --disable-warnings
