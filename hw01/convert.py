@@ -1,1 +1,33 @@
-hello 
+def convert(string):
+    seperate = string.split()
+    num = seperate[0]
+    num = float(num)
+    unit = seperate[1]
+    if unit == 'lbs':
+        num *= 0.453592
+        return f"{num:.2f} kg"
+    elif unit == 'kg':
+        num /= 0.453592
+        return f"{num:.2f} lbs"
+    elif unit == 'F':
+        num = ((num -32) * (5/9))
+        return f"{num:.2f} C"
+    elif unit == 'C':
+        num = (num * (5/9) + 32)
+        return f"{num:.2f} F"
+    elif unit == 'ft':
+        num *= .3048
+        return f"{num:.2f} m"
+    elif unit == 'm':
+        num  /= .3048
+        return f"{num:.2f} ft"
+    elif unit == 'ac':
+        num *= 43560
+        return f"{num:.2f} sqft"
+    elif unit == 'sqft':
+        num /= 43560
+        return f"{num:.2f} ac"
+
+
+if __name__ == "__main__":
+    print(convert(input("input something")))
