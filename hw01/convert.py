@@ -1,38 +1,37 @@
+'''
+This file provides a function to convert units
+'''
 def convert(string):
+    '''
+    converts the number and the unit to the appropriate value
+    '''
     try:
         seperate = string.split()
         num = seperate[0]
         num = float(num)
         unit = seperate[1].lower()
-        if unit == 'lbs':
-            num *= 0.453592
-            return f"{num:.2f} kg"
-        elif unit == 'kg':
-            num /= 0.453592
-            return f"{num:.2f} lbs"
-        elif unit == 'f':
-            num = ((num -32) * (5/9))
-            return f"{num:.2f} C"
-        elif unit == 'c':
-            num = ((num * (9/5)) + 32)
-            return f"{num:.2f} F"
-        elif unit == 'ft':
-            num *= .3048
-            return f"{num:.2f} m"
-        elif unit == 'm':
-            num  /= .3048
-            return f"{num:.2f} ft"
-        elif unit == 'ac':
-            num *= 43560
-            return f"{num:.2f} sqft"
-        elif unit == 'sqft':
-            num /= 43560
-            return f"{num:.2f} ac"
-        else:
-            return "invalid input"
-    except Exception as e:
-        return(f"invalid input: {e}")    
 
+        if len(seperate) != 2:
+            return "invalid input"
+        to_convert = {
+            'lbs': (num * 0.453592, "kg"),
+            'kg': (num / 0.453592, "lbs"),
+            'f': ((num - 32) * (5/9), "C"),
+            'c': (num * (9/5) + 32, "F"),
+            'ft': (num * 0.3048, "m"),
+            'm': (num / 0.3048, "ft"),
+            'ac': (num * 43560, "sqft"),
+            'sqft': (num / 43560, "ac"),
+        }
+
+        if unit in to_convert:
+            new_value, new_unit = to_convert[unit]
+            return f'{new_value:.2f} {new_unit}'
+        return "invalid input"
+    except ValueError:
+        return "invalid input"
+    except IndexError:
+        return "invalid input"
 
 if __name__ == "__main__":
     print(convert(input("input something")))
