@@ -39,8 +39,39 @@ from convert import convert
     ("0 sqft", "0.00 ac")
 
 
-
-
 ])
 def test_convert(input_value, expected_output):
     assert convert(input_value) == expected_output
+
+def test_invalid_input():
+    result = convert("lbs") # just putting the unit of measure
+    assert result.startswith("invalid input")
+
+def test_invalid_inputa():
+    result = convert("12312bkdbjae kg") #random string
+    assert result.startswith("invalid input")
+
+def test_invalid_inputb():
+    result = convert(" ") # empty
+    assert result.startswith("invalid input")
+
+def test_invalid_inputc():
+    result = convert("csdjcnsidc m") # no numbers
+    assert result.startswith("invalid input")
+
+def test_invalid_inputd():
+    result = convert("ndjks ddnjed") # random 2 words
+    assert result.startswith("invalid input")
+
+def test_invalid_inpute():
+    result = convert("43 435") # both are numbers
+    assert result.startswith("invalid input")
+
+def test_invalid_inputf():
+    result = convert("ac ac") # same unit twice
+    assert result.startswith("invalid input")
+
+def test_invalid_inputg():
+    result = convert("sqft 20") #swapped 
+    assert result.startswith("invalid input")
+
