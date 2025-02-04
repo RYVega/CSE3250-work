@@ -39,4 +39,5 @@ jobs:
 
       - name: Run Pytest
         run: |
-          python -m pytest test_convert.py --maxfail=5 --disable-warnings
+          python -m pytest hw01/test_convert.py --maxfail=5 --disable-warnings
+
