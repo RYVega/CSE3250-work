@@ -1,3 +1,6 @@
+'''
+Simple pytest unit tests for basic execution, edge cases, and unexpected inputs
+'''
 import pytest
 from convert import convert
 
@@ -28,7 +31,7 @@ from convert import convert
     ("10000 sqft", "0.23 ac"),
     ("50000 sqft", "1.15 ac"),
 
-    # 1 edge cases for each conversion 
+    # 1 edge cases for each conversion
     ("0 lbs", "0.00 kg"),
     ("0 kg", "0.00 lbs"),
     ("0 F", "-17.78 C"),
@@ -41,37 +44,63 @@ from convert import convert
 
 ])
 def test_convert(input_value, expected_output):
+    '''
+    tests for all of the basic tests along with the edge cases
+    '''
     assert convert(input_value) == expected_output
 
 def test_invalid_input():
-    result = convert("lbs") # just putting the unit of measure
+    '''
+    testing when just putting the unit of measure
+    '''
+    result = convert("lbs")
     assert result == "invalid input"
 
 def test_invalid_inputa():
-    result = convert("12312bkdbjae kg") #random string
+    '''
+    testing for random string input
+    '''
+    result = convert("12312bkdbjae kg")
     assert result == "invalid input"
 
 def test_invalid_inputb():
-    result = convert(" ") # empty
+    '''
+    testing when input is just a space
+    '''
+    result = convert(" ")
     assert result == "invalid input"
 
 def test_invalid_inputc():
-    result = convert("csdjcnsidc m") # no numbers
+    '''
+    testing when there are no numbers
+    '''
+    result = convert("csdjcnsidc m")
     assert result == "invalid input"
 
 def test_invalid_inputd():
-    result = convert("ndjks ddnjed") # random 2 words
+    '''
+    testing for 2 gibberish words
+    '''
+    result = convert("ndjks ddnjed")
     assert result == "invalid input"
 
 def test_invalid_inpute():
-    result = convert("43 435") # both are numbers
+    '''
+    testing when both are numbers
+    '''
+    result = convert("43 435")
     assert result == "invalid input"
 
 def test_invalid_inputf():
-    result = convert("ac ac") # same unit twice
+    '''
+    testing when the unit is put twice
+    '''
+    result = convert("ac ac")
     assert result == "invalid input"
 
 def test_invalid_inputg():
-    result = convert("sqft 20") #swapped 
+    '''
+    testing when the unit and the value are swapped
+    '''
+    result = convert("sqft 20")
     assert result == "invalid input"
-
