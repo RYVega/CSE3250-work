@@ -2,7 +2,7 @@ def convert(string):
     seperate = string.split()
     num = seperate[0]
     num = float(num)
-    unit = seperate[1]
+    unit = seperate[1].lower()
     if unit == 'lbs':
         num *= 0.453592
         return f"{num:.2f} kg"
@@ -27,6 +27,8 @@ def convert(string):
     elif unit == 'sqft':
         num /= 43560
         return f"{num:.2f} ac"
+    else:
+        return "invalid input"
 
 
 if __name__ == "__main__":
