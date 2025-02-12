@@ -1,0 +1,48 @@
+<html>
+<head>
+    <title>Uploaded files</title>
+</head>
+
+<style>
+    table {
+      font-family: arial, sans-serif;
+      border-collapse: collapse;
+      width: 100%;
+    }
+    
+    td, th {
+      border: 1px solid #000000;
+      text-align: left;
+      padding: 8px;
+    }
+    
+    tr:nth-child(even) {
+      background-color: #468ffd;
+    }
+
+    tr:nth-child(odd) {
+      background-color: #b2b1b1;
+    }
+    </style>
+
+<body>
+    <h2>The Uploaded Files</h2>
+    <table>
+        <tr>
+            <th>File name</th>
+            <th>Size</th>
+            <th>Modified date</th>
+        </tr>
+        {% for file in files %}
+        <tr>
+            <td><a href="{{ url_for('uploaded_file', filename=file['name']) }}">
+                {{ file['name'] }}</a></td>
+            <td>{{ file['size'] }}</td>
+            <td>{{ file['modified'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/">Upload More Files</a>
+</body>
+</html>
