@@ -4,6 +4,8 @@ on:
     branches:
       # Set this to "main" or "master" or whatever your main branch is called
       - main
+    paths: 
+          - hw02/**
 
 jobs:
   deploy:
