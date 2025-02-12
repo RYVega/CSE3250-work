@@ -1,0 +1,1 @@
+To start the application once ssh'd into the instance, you need to run python3 hw02/main.py. 
