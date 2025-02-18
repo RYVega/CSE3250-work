@@ -1,3 +1,5 @@
+import boto3
+
 def main_menu():
     print('The S3 Bucket Menu')
     print('Enter 1 to list the buckets')
@@ -7,12 +9,12 @@ def main_menu():
     print('Enter 5 to exit')
     
     while True:
-        option = input('Enter your option number')
+        option = input('Enter your option number: ')
         if option.isdigit():
             option = int(option)
 
             if option == 1:
-                pass
+                list_buckets()
             elif option == 2:
                 pass
             elif option == 3:
@@ -26,5 +28,11 @@ def main_menu():
         else:
             print('invalid option, try again')
 
+
+def list_buckets():
+    s3 = boto3.client('s3')
+    response = s3.list_buckets()
+    for bucket in response['Buckets']:
+        print(f' {bucket["Name"]}')
 
 main_menu()
