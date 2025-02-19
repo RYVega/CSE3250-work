@@ -28,5 +28,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install --no-cache-dir pytest==7.2.0 boto3 moto
 
+      - name: List files
+        run: ls -l hw03/
+
       - name: Run tests
         run: pytest hw03/test_S3_buckets.py
