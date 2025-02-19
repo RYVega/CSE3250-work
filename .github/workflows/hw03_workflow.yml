@@ -36,4 +36,4 @@ jobs:
 
       - name: Run tests
         run: |
-          pytest hw03/test_S3_buckets.py
+          pytest hw03/test_s3_buckets.py
