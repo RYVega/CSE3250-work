@@ -1,5 +1,7 @@
 import boto3
 import os
+from botocore.exceptions import ClientError
+import logging
 
 def main_menu():
     print('The S3 Bucket Menu')
@@ -8,7 +10,8 @@ def main_menu():
     print('Enter 3 to list all the objects in the S3 bucket')
     print('Enter 4 to download a specific object')
     print('Enter 5 to delete an object from a bucket')
-    print('Enter 6 to exit')
+    print('Enter 6 to create a pre-signed url')
+    print('Enter 7 to exit')
     
     while True:
         option = input('Enter your option number: ')
@@ -34,6 +37,10 @@ def main_menu():
                 file_name = input('What is the name of the file: ')
                 delete_objects(bucketName, file_name)
             elif option == 6:
+                bucketName = input('Input the name of the bucket: ')
+                file_name = input('What is the name of the file: ')
+                create_presigned_url(bucketName, file_name)
+            elif option == 7:
                 break
             else:
                 print('invalid option')
@@ -81,6 +88,18 @@ def get_file(bucketName, file_name, desired_path):
 def delete_objects(bucketName, file_name):
     s3 = boto3.client('s3')
     s3.delete_object(Bucket = bucketName, Key = file_name) 
+
+def create_presigned_url(bucketName, file_name, expiration=3600):
+    s3_client = boto3.client('s3')
+    try:
+        response = s3_client.generate_presigned_url('get_object',
+                                                    Params={'Bucket': bucketName,
+                                                            'Key': file_name},
+                                                    ExpiresIn=expiration)
+    except ClientError as e:
+        logging.error(e)
+        return None
+    print( response)
 
 if __name__ == "__main__":
     main_menu()
