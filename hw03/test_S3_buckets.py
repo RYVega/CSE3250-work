@@ -36,3 +36,11 @@ def test_list_contents():
         list_contents("TEST")
         object.assert_any_call('file.txt')
 
+@mock_s3
+def test_delete_objects():
+    s3 = boto3.client('s3')
+    s3.create_bucket(Bucket="TEST")
+    s3.put_object(Body="Testing the file", Bucket="TEST", Key="file.txt")
+    delete_objects("TEST", "file.txt")
+    deleted = s3.list_objects_v2(Bucket="TEST")
+    assert 'Contents' not in deleted
