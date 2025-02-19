@@ -3,7 +3,7 @@ on:
     branches:
       - main
     paths:
-      - hw03/** 
+      - HW03/** 
   workflow_dispatch:
 
 jobs:
@@ -29,7 +29,7 @@ jobs:
           pip install --no-cache-dir pytest==7.2.0 boto3 moto
 
       - name: List files
-        run: ls -l hw03/
+        run: ls -l HW03/
 
       - name: Run tests
-        run: pytest hw03/test_S3_buckets.py
+        run: pytest HW03/test_S3_buckets.py
