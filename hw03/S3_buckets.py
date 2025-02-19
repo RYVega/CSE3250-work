@@ -82,4 +82,5 @@ def delete_objects(bucketName, file_name):
     s3 = boto3.client('s3')
     s3.delete_object(Bucket = bucketName, Key = file_name) 
 
-main_menu()
+if __name__ == "__main__":
+    main_menu()
