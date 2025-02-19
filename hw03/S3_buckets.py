@@ -17,14 +17,17 @@ def main_menu():
             if option == 1:
                 list_buckets()
             elif option == 2:
-                file_name = input('Enter the file path: ')
+                local_folder = input('Enter the file path: ')
                 bucketName = input('Enter the bucket name: ')
-                upload(file_name, bucketName)
+                upload(local_folder, bucketName)
             elif option == 3:
                 bucketName = input('Input the name of the bucket: ')
                 list_contents(bucketName)
             elif option == 4:
-                pass
+                bucketName = input('Input the name of the bucket: ')
+                file_name = input('What is the name of the file: ')
+                desired_path = input('Where would you like the file: ')
+                get_file(bucketName, file_name, desired_path)
             elif option == 5:
                 break
             else:
@@ -65,6 +68,10 @@ def list_contents(bucketName):
             print(objects['Key'])
     else:
         print("There is nothing inside")
+
+def get_file(bucketName, file_name, desired_path):
+    s3 = boto3.client('s3')
+    s3.download_file(bucketName, file_name, desired_path)
 
 
 main_menu()
