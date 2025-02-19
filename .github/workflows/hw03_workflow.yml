@@ -32,4 +32,4 @@ jobs:
         run: ls -l hw03/
 
       - name: Run tests
-        run: python -m pytest -s hw03/test_S3_buckets.py
+        run: pytest hw03/test_S3_buckets.py
