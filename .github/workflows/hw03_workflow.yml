@@ -4,6 +4,8 @@ on:
       - main
     paths:
       - hw03/** 
+  workflow_dispatch:
+
 jobs:
   build: 
     runs-on: self-hosted  
