@@ -1,4 +1,5 @@
 import boto3
+import os
 
 def main_menu():
     print('The S3 Bucket Menu')
@@ -16,7 +17,9 @@ def main_menu():
             if option == 1:
                 list_buckets()
             elif option == 2:
-                pass
+                file_name = input('Enter the file path: ')
+                bucketName = input('Enter the bucket name: ')
+                upload(file_name, bucketName)
             elif option == 3:
                 pass
             elif option == 4:
@@ -34,5 +37,24 @@ def list_buckets():
     response = s3.list_buckets()
     for bucket in response['Buckets']:
         print(f' {bucket["Name"]}')
+
+def upload(local_folder, bucket_name):
+    s3_client = boto3.client('s3')
+    local_list =[]
+    bucket_list = []
+    x = 0
+    for root, dir, files in os.walk(local_folder):
+        for file_name in files:
+            local_path = os.path.join(root, file_name)
+            local_list.append(local_path)
+            relative_path = os.path.relpath(local_path, local_folder)
+            bucket_path = relative_path
+            bucket_list.append(bucket_path)
+            print(f'{file_name} is in the folder: {x}')
+            x+=1
+    print('What file would you like to add to the bucket?')
+    number = int(input('choose by the number associated to the file name: '))
+    s3_client.upload_file(local_list[number], bucket_name, bucket_list[number])
+
 
 main_menu()
