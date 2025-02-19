@@ -10,3 +10,5 @@ def test_list_buckets(capsys):
     list_buckets()
     captured = capsys.readouterr()
     assert "TEST" in captured.out
+
+#need to add another test
