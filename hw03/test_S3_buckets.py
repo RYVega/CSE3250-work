@@ -1,7 +1,8 @@
 import boto3
 from moto import mock_s3
 from S3_buckets import list_buckets, upload, list_contents, delete_objects
-
+import os
+from unittest.mock import patch
 
 @mock_s3
 def test_list_buckets(capsys): 
@@ -11,4 +12,18 @@ def test_list_buckets(capsys):
     captured = capsys.readouterr()
     assert "TEST" in captured.out
 
-#need to add another test
+@mock_s3
+def test_upload():
+    s3 = boto3.client('s3')
+    s3.create_bucket(Bucket="TEST")
+    testFolder = "folder"
+    os.makedirs(testFolder, exist_ok=True)
+    test_file_path = os.path.join(testFolder, "file.txt")
+    with open(test_file_path, "w") as file:
+        file.write("random words for something in file")
+    with patch('builtins.input', return_value='0'):
+        upload(testFolder, "TEST")
+    content = s3.list_objects_v2(Bucket="TEST")
+    assert 'Contents' in content
+    assert any(object['Key'] == "file.txt" for object in content['Contents'])
+
