@@ -27,3 +27,12 @@ def test_upload():
     assert 'Contents' in content
     assert any(object['Key'] == "file.txt" for object in content['Contents'])
 
+@mock_s3
+def test_list_contents():
+    s3 = boto3.client('s3')
+    s3.create_bucket(Bucket="TEST")
+    s3.put_object(Body="Testing the file", Bucket="TEST", Key="file.txt")
+    with patch('builtins.print') as object:
+        list_contents("TEST")
+        object.assert_any_call('file.txt')
+
