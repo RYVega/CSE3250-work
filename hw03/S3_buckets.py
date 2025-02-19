@@ -6,8 +6,9 @@ def main_menu():
     print('Enter 1 to list the buckets')
     print('Enter 2 for backup files')
     print('Enter 3 to list all the objects in the S3 bucket')
-    print('Enter 4 to download a specific object ')
-    print('Enter 5 to exit')
+    print('Enter 4 to download a specific object')
+    print('Enter 5 to delete an object from a bucket')
+    print('Enter 6 to exit')
     
     while True:
         option = input('Enter your option number: ')
@@ -29,6 +30,10 @@ def main_menu():
                 desired_path = input('Where would you like the file: ')
                 get_file(bucketName, file_name, desired_path)
             elif option == 5:
+                bucketName = input('Input the name of the bucket: ')
+                file_name = input('What is the name of the file: ')
+                delete_objects(bucketName, file_name)
+            elif option == 6:
                 break
             else:
                 print('invalid option')
@@ -73,5 +78,8 @@ def get_file(bucketName, file_name, desired_path):
     s3 = boto3.client('s3')
     s3.download_file(bucketName, file_name, desired_path)
 
+def delete_objects(bucketName, file_name):
+    s3 = boto3.client('s3')
+    s3.delete_object(Bucket = bucketName, Key = file_name) 
 
 main_menu()
