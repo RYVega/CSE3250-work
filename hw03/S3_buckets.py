@@ -1,1 +1,86 @@
-buckets
+import boto3
+import os
+
+def main_menu():
+    print('The S3 Bucket Menu')
+    print('Enter 1 to list the buckets')
+    print('Enter 2 for backup files')
+    print('Enter 3 to list all the objects in the S3 bucket')
+    print('Enter 4 to download a specific object')
+    print('Enter 5 to delete an object from a bucket')
+    print('Enter 6 to exit')
+    
+    while True:
+        option = input('Enter your option number: ')
+        if option.isdigit():
+            option = int(option)
+
+            if option == 1:
+                list_buckets()
+            elif option == 2:
+                local_folder = input('Enter the file path: ')
+                bucketName = input('Enter the bucket name: ')
+                upload(local_folder, bucketName)
+            elif option == 3:
+                bucketName = input('Input the name of the bucket: ')
+                list_contents(bucketName)
+            elif option == 4:
+                bucketName = input('Input the name of the bucket: ')
+                file_name = input('What is the name of the file: ')
+                desired_path = input('Where would you like the file: ')
+                get_file(bucketName, file_name, desired_path)
+            elif option == 5:
+                bucketName = input('Input the name of the bucket: ')
+                file_name = input('What is the name of the file: ')
+                delete_objects(bucketName, file_name)
+            elif option == 6:
+                break
+            else:
+                print('invalid option')
+        else:
+            print('invalid option, try again')
+
+
+def list_buckets():
+    s3 = boto3.client('s3')
+    response = s3.list_buckets()
+    for bucket in response['Buckets']:
+        print(f' {bucket["Name"]}')
+
+def upload(local_folder, bucketName):
+    s3_client = boto3.client('s3')
+    local_list =[]
+    bucket_list = []
+    x = 0
+    for root, dir, files in os.walk(local_folder):
+        for file_name in files:
+            local_path = os.path.join(root, file_name)
+            local_list.append(local_path)
+            relative_path = os.path.relpath(local_path, local_folder)
+            bucket_path = relative_path
+            bucket_list.append(bucket_path)
+            print(f'{file_name} is in the folder: {x}')
+            x+=1
+    print('What file would you like to add to the bucket?')
+    number = int(input('choose by the number associated to the file name: '))
+    s3_client.upload_file(local_list[number], bucketName, bucket_list[number])
+
+def list_contents(bucketName):
+    s3 = boto3.client('s3')
+    content = s3.list_objects_v2(Bucket = bucketName)
+    if 'Contents' in content:
+        for objects in content['Contents']:
+            print(objects['Key'])
+    else:
+        print("There is nothing inside")
+
+def get_file(bucketName, file_name, desired_path):
+    s3 = boto3.client('s3')
+    s3.download_file(bucketName, file_name, desired_path)
+
+def delete_objects(bucketName, file_name):
+    s3 = boto3.client('s3')
+    s3.delete_object(Bucket = bucketName, Key = file_name) 
+
+if __name__ == "__main__":
+    main_menu()
