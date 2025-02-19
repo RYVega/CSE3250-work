@@ -21,7 +21,8 @@ def main_menu():
                 bucketName = input('Enter the bucket name: ')
                 upload(file_name, bucketName)
             elif option == 3:
-                pass
+                bucketName = input('Input the name of the bucket: ')
+                list_contents(bucketName)
             elif option == 4:
                 pass
             elif option == 5:
@@ -38,7 +39,7 @@ def list_buckets():
     for bucket in response['Buckets']:
         print(f' {bucket["Name"]}')
 
-def upload(local_folder, bucket_name):
+def upload(local_folder, bucketName):
     s3_client = boto3.client('s3')
     local_list =[]
     bucket_list = []
@@ -54,7 +55,16 @@ def upload(local_folder, bucket_name):
             x+=1
     print('What file would you like to add to the bucket?')
     number = int(input('choose by the number associated to the file name: '))
-    s3_client.upload_file(local_list[number], bucket_name, bucket_list[number])
+    s3_client.upload_file(local_list[number], bucketName, bucket_list[number])
+
+def list_contents(bucketName):
+    s3 = boto3.client('s3')
+    content = s3.list_objects_v2(Bucket = bucketName)
+    if 'Contents' in content:
+        for objects in content['Contents']:
+            print(objects['Key'])
+    else:
+        print("There is nothing inside")
 
 
 main_menu()
