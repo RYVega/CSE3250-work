@@ -1,1 +1,1 @@
-To run s3_buckets.py, connect to aws with the aws credentials. After that you should be able to simply run the file by clicking the play button. You can also run 'python s3_buckets.py'. To run the test file do python -m pytest -s test_S3_buckets.py.
+To run s3_buckets.py, connect to aws with the aws credentials. After that you should be able to simply run the file by clicking the play button. You can also run 'python s3_buckets.py'. Make sure to enter 1 first so that you know the name of the buckets available. To run the test file do python -m pytest -s test_S3_buckets.py.
