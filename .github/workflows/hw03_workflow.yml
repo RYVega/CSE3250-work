@@ -4,7 +4,6 @@ on:
       - main
     paths:
       - hw03/** 
-  workflow_dispatch:
 
 jobs:
   build: 
@@ -33,6 +32,10 @@ jobs:
       - name: List files
         run: |
           ls -l hw03/
+
+      - name: Run Pylint
+        run: |
+          pylint $(git ls-files "hw03/*.py")
 
       - name: Run tests
         run: |
