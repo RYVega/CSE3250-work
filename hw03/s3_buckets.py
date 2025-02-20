@@ -20,7 +20,8 @@ def main_menu():
     print('Enter 4 to download a specific object')
     print('Enter 5 to delete an object from a bucket')
     print('Enter 6 to create a pre-signed url')
-    print('Enter 7 to exit')
+    print('Enter 7 to find version of the bucket')
+    print('Enter 8 to exit')
 
     while True:
         option = input('Enter your option number: ')
@@ -49,6 +50,10 @@ def main_menu():
                 file_name = input('What is the name of the file: ')
                 create_presigned_url(bucket_name, file_name)
             elif option == 7:
+                bucket_name = input('Input the name of the bucket: ')
+                file_name = input('What is the name of the file: ')
+                object_version(bucket_name, file_name)
+            elif option == 8:
                 break
             else:
                 print('invalid option')
@@ -127,6 +132,18 @@ def create_presigned_url(bucket_name, file_name, expiration=3600):
         logging.error(e)
         return None
     return response
+
+def object_version(bucket_name, file_name):
+    '''
+    lists version infomation of the object from the bucket
+    '''
+    s3 = boto3.resource('s3')
+    bucket = s3.Bucket(bucket_name)
+    versions = bucket.object_versions.filter(Prefix=file_name)
+    for version in versions:
+        print(f"VersionId: {version.id}, "
+            f"LastModified: {version.last_modified}, "
+            f"IsLatest: {version.is_latest}")
 
 if __name__ == "__main__":
     main_menu()
