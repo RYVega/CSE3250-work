@@ -1,0 +1,1 @@
+To test this assignment make sure to have aws credentials in and have downloaded boto3. After that you should be able to test the file test_lambda.py by doing  python -m pytest test_lambda.py. You should also be able to edit lambda_function.py and when making pull requests it should update the lambda function. 
