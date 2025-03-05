@@ -21,3 +21,4 @@ def test_delete_object():
     file = {'object-name': 'test.txt'}
     response = requests.delete('https://3w7a5wydv0.execute-api.us-east-1.amazonaws.com/dev/hw05-test-bucket0/test.txt', json = file)
     assert response.text == '"deleted object!"'
+    
