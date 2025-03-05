@@ -1,0 +1,47 @@
+on:
+  push:
+    branches:
+      - main 
+    paths:
+      - "hw05/**"  
+
+jobs:
+  deploy:
+    name: Deploy Lambda code
+    runs-on: self-hosted  
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+          
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+
+      - name: Zip Lambda Function
+        run: zip -j lambda_function.zip hw05/list_buckets.py 
+
+      - name: Deploy to AWS Lambda
+        run: aws lambda update-function-code --function-name hw05_list_buckets --zip-file fileb://lambda_function.zip
+
+      - name: Zip Lambda Function
+        run: zip -j lambda_function.zip hw05/list_objects.py 
+
+      - name: Deploy to AWS Lambda
+        run: aws lambda update-function-code --function-name hw05_list_objects --zip-file fileb://lambda_function.zip
+
+      - name: Zip Lambda Function
+        run: zip -j lambda_function.zip hw05/add_object.py 
+
+      - name: Deploy to AWS Lambda
+        run: aws lambda update-function-code --function-name hw05_add_object --zip-file fileb://lambda_function.zip
+        
+      - name: Zip Lambda Function
+        run: zip -j lambda_function.zip hw05/delete_object.py 
+
+      - name: Deploy to AWS Lambda
+        run: aws lambda update-function-code --function-name hw05_delete_object --zip-file fileb://lambda_function.zip
