@@ -24,28 +24,28 @@ jobs:
           aws-region: us-east-1
 
       - name: Zip Lambda Function
-        run: zip -j lambda_function.zip hw05/list_buckets.py 
+        run: zip -j lambda_list_buckets.zip hw05/list_buckets.py 
 
       - name: Deploy to AWS Lambda
-        run: aws lambda update-function-code --function-name hw05_list_buckets --zip-file fileb://lambda_function.zip
+        run: aws lambda update-function-code --function-name hw05_list_buckets --zip-file fileb://lambda_list_buckets.zip
 
       - name: Zip Lambda Function
-        run: zip -j lambda_function.zip hw05/list_objects.py 
+        run: zip -j lambda_list_objects.zip hw05/list_objects.py 
 
       - name: Deploy to AWS Lambda
-        run: aws lambda update-function-code --function-name hw05_list_objects --zip-file fileb://lambda_function.zip
+        run: aws lambda update-function-code --function-name hw05_list_objects --zip-file fileb://lambda_list_objects.zip
 
       - name: Zip Lambda Function
-        run: zip -j lambda_function.zip hw05/add_object.py 
+        run: zip -j lambda_add_object.zip hw05/add_object.py 
 
       - name: Deploy to AWS Lambda
-        run: aws lambda update-function-code --function-name hw05_add_object --zip-file fileb://lambda_function.zip
+        run: aws lambda update-function-code --function-name hw05_add_object --zip-file fileb://lambda_add_object.zip
         
       - name: Zip Lambda Function
-        run: zip -j lambda_function.zip hw05/delete_object.py 
+        run: zip -j lambda_delete_object.zip hw05/delete_object.py 
 
       - name: Deploy to AWS Lambda
-        run: aws lambda update-function-code --function-name hw05_delete_object --zip-file fileb://lambda_function.zip
+        run: aws lambda update-function-code --function-name hw05_delete_object --zip-file fileb://lambda_delete_object.zip
 
 
       - name: install Python
