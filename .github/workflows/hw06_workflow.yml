@@ -14,7 +14,7 @@ on:
     branches:
       - main
     paths:
-      - "hw05/**"  
+      - "hw06/**"  
   workflow_dispatch:
 
 env:
