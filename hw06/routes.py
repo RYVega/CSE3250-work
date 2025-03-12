@@ -1,9 +1,10 @@
 '''API Routes'''
-from flask import request, render_template
+from flask import request, render_template, Flask,jsonify
 import resource_s3
 
+app = Flask(__name__)
 # TODO: Replace with your bucket name
-BUCKET_NAME = "YOUR_BUCKET_NAME_HERE"
+BUCKET_NAME = "hw06-ryv20001-test"
 
 def configure_routes(app):
     '''Setup all the API routes'''
@@ -26,3 +27,7 @@ def configure_routes(app):
             resource_s3.upload_file_to_s3(file, BUCKET_NAME)
             return list_files()
         return "Operation not supported"
+
+if __name__ == "__main__":
+    configure_routes(app)
+    app.run(host="0.0.0.0", port=5000, debug=True)
