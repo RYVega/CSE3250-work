@@ -63,7 +63,7 @@ jobs:
           echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT
 
       - name: Debug - Check if taskdef.json exists
-        run: ls -la HW06/
+        run: ls -la hw06/
 
       - name: Fill in the new image ID in the Amazon ECS task definition
         id: task-def
