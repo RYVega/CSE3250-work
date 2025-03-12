@@ -4,6 +4,8 @@ the S3 Client API
 '''
 import boto3
 import os
+import tempfile
+from flask import jsonify
 
 def create_client():
     '''Create the S3 client'''   
@@ -11,20 +13,29 @@ def create_client():
 
 def list_objects(bucket_name):
     '''Returns a list of objects in the bucket'''
-    s3 = create_client()
-    content = s3.list_objects_v2(Bucket = bucket_name)
-    return [obj['Key'] for obj in content.get('Contents', [])]
+    s3 = boto3.client('s3')
+    content = s3.list_objects_v2(Bucket=bucket_name)
+    files = []
+    if "Contents" in content:
+        for obj in content["Contents"]:
+            files.append({
+                "name": obj["Key"],
+                "size": obj["Size"],
+                "last_modified": obj["LastModified"].strftime("%Y-%m-%d %H:%M:%S")
+            })
+    return jsonify(files)
 
 def upload_file_to_s3(file, bucket_name):
     s3 = create_client()
-    local_path = file
-    if not os.path.isfile(local_path):
-        print(f"The file {file} does not exist.")
-        return
-    file_name = os.path.basename(local_path)
-    s3.upload_file(local_path, bucket_name, file_name)
-    print(f"File '{file_name}' uploaded to S3 bucket '{bucket_name}'.")
-
+    temp_dir = tempfile.gettempdir()
+    temp_path = os.path.join(temp_dir, file.filename)
+    file.save(temp_path)
+    if not os.path.isfile(temp_path):
+        return "Invalid file"
+    s3.upload_file(temp_path, bucket_name, file.filename)
+    print(f"Successfully uploaded {file.filename} to s3://{bucket_name}/")
+    os.remove(temp_path)
+    return "Upload successful"
 
 if __name__ == "__main__":
     bucket_name = "hw06-ryv20001-test"

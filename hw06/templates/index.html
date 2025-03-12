@@ -17,17 +17,17 @@
 
                         let nameCell = document.createElement('td');
                         let link = document.createElement('button');
-                        link.textContent = file.Name;
+                        link.textContent = file.name;
                         link.onclick = function() {
-                            fetchImage(file.Name);
+                            fetchImage(file.name);
                         };
                         nameCell.appendChild(link);
 
                         let sizeCell = document.createElement('td');
-                        sizeCell.textContent = file.Size;
+                        sizeCell.textContent = file.size;
 
                         let dateCell = document.createElement('td');
-                        dateCell.textContent = file.LastModified;
+                        dateCell.textContent = file.last_modified;
 
                         row.appendChild(nameCell);
                         row.appendChild(sizeCell);
