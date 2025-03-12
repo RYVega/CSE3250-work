@@ -90,7 +90,6 @@
     },
     "registeredAt": "2025-03-12T06:05:59.245Z",
     "registeredBy": "arn:aws:sts::137648417977:assumed-role/voclabs/user2826647=Vega-Richard_Y",
-    "enableFaultInjection": false,
     "tags": [
         {
             "key": "hw",
