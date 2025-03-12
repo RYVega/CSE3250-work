@@ -22,7 +22,7 @@ env:
   ECR_REPOSITORY: hw06-ecr-repo           # set this to your Amazon ECR repository name
   ECS_SERVICE: hw06-service                 # set this to your Amazon ECS service name
   ECS_CLUSTER: hw06-clusters                 # set this to your Amazon ECS cluster name
-  ECS_TASK_DEFINITION: .aws/taskdef.json # set this to the path to your Amazon ECS task definition
+  ECS_TASK_DEFINITION: taskdef.json # set this to the path to your Amazon ECS task definition
                                                # file, e.g. .aws/task-definition.json
   CONTAINER_NAME: hw06-flask           # set this to the name of the container in the
                                                # containerDefinitions section of your task definition
@@ -61,6 +61,9 @@ jobs:
           docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -f hw06/Dockerfile hw06
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
           echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT
+
+      - name: Debug - Check if taskdef.json exists
+        run: ls -la HW06/
 
       - name: Fill in the new image ID in the Amazon ECS task definition
         id: task-def
