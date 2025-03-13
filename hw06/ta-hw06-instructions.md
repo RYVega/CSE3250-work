@@ -12,3 +12,5 @@ docker tag hw06-python-flask-vega-richard-ryv20001:latest 137648417977.dkr.ecr.u
 aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 137648417977.dkr.ecr.us-east-1.amazonaws.com
 
 docker push 137648417977.dkr.ecr.us-east-1.amazonaws.com/hw06-ecr-repo:latest
+
+If you are going to run the ecs app after getting the public ip put :5000 after it. 
