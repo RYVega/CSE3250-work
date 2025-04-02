@@ -41,3 +41,9 @@ jobs:
 
       - name: Deploy to AWS Lambda
         run: aws lambda update-function-code --function-name hw07-upload-thumbnail --zip-file fileb://thumbnail_lambda.zip
+
+      - name: Zip Lambda Function
+        run: zip -j metadata_lambda.zip hw07/metadata_handler.py 
+
+      - name: Deploy to AWS Lambda
+        run: aws lambda update-function-code --function-name hw07-metadata --zip-file fileb://metadata_lambda.zip
