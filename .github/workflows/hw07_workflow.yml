@@ -26,7 +26,7 @@ jobs:
         run: |
           mkdir -p lambda_build
           pip install Pillow -t lambda_build/
-          cp hw07-upload-thumbnail/thumbnail_handler.py lambda_build/
+          cp HW07-UPLOAD-THUMBNAIL/thumbnail_handler.py lambda_build/
 
       - name: Zip Lambda Function (with dependencies)
         run: |
