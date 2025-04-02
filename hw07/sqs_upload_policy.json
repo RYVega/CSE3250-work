@@ -1,0 +1,19 @@
+{
+    "Version": "2012-10-17",
+    "Id": "SNStoSQS",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Principal": {
+          "Service": "sns.amazonaws.com"
+        },
+        "Action": "SQS:*",
+        "Resource": "arn:aws:sqs:us-east-1:137648417977:hw07-upload",
+        "Condition": {
+          "ArnEquals": {
+            "aws:SourceArn": "arn:aws:sns:us-east-1:137648417977:hw07-sns2"
+          }
+        }
+      }
+    ]
+  }
