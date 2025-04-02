@@ -30,7 +30,7 @@ jobs:
 
       - name: Zip Lambda Function (with dependencies)
         run: |
-          cd package
+          cd lambda_build
           zip -r ../thumbnail_lambda.zip .
 
       - name: Deploy to AWS Lambda
