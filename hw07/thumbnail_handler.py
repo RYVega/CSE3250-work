@@ -21,7 +21,7 @@ def create_thumbnail(event, context):
         resize.seek(0)
 
         new_name = f"{object_key}_thumbnail"
-        s3.put_object(Bucket=hw07-ryv20001-thumbnail, Key=new_name, Body=resize)
+        s3.put_object(Bucket='hw07-ryv20001-thumbnail', Key=new_name, Body=resize)
     
     return {
         'statusCode': 200,
