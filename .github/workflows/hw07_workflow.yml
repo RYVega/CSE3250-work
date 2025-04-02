@@ -25,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install Pillow -t package/
-          cp HW07/thumbnail_handler.py package/
+          cp hw07/thumbnail_handler.py package/
 
       - name: Zip Lambda Function (with dependencies)
         run: |
