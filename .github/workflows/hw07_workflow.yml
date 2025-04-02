@@ -22,6 +22,11 @@ jobs:
           aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
           aws-region: us-east-1
 
+      - name: install Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
       - name: Install Pillow and bundle Lambda function
         run: |
           mkdir -p lambda_build/python
