@@ -22,10 +22,11 @@ jobs:
           aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
           aws-region: us-east-1
 
-      - name: Install dependencies
+      - name: Install dependencies for Lambda
         run: |
-          pip install Pillow -t package/
-          cp hw07/thumbnail_handler.py package/
+          mkdir -p lambda_build
+          pip install Pillow -t lambda_build/
+          cp hw07-upload-thumbnail/thumbnail_handler.py lambda_build/
 
       - name: Zip Lambda Function (with dependencies)
         run: |
