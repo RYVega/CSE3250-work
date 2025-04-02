@@ -1,0 +1,36 @@
+on:
+  push:
+    branches:
+      - main 
+    paths:
+      - "hw07/**"  
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted  
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+          
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+
+      - name: Install dependencies
+        run: |
+          pip install Pillow -t package/
+          cp HW07/thumbnail_handler.py package/
+
+      - name: Zip Lambda Function (with dependencies)
+        run: |
+          cd package
+          zip -r ../thumbnail_lambda.zip .
+
+      - name: Deploy to AWS Lambda
+        run: aws lambda update-function-code --function-name hw07_thumbnail_handler --zip-file fileb://thumbnail_lambda.zip
