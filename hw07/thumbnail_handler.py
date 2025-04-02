@@ -26,7 +26,6 @@ def create_thumbnail(event, context):
         image.save(resize, format=image.format)
         resize.seek(0)
 
-        #new_key = f"{object_key}_thumbnail"
         s3.put_object(Bucket='hw07-ryv20001-thumbnail', Key=object_key, Body=resize)
     
     return {

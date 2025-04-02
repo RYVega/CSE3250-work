@@ -6,7 +6,7 @@ s3 = boto3.client('s3')
 dynamodb = boto3.resource('dynamodb')
 table = dynamodb.Table('hw07-ryv20001-metadata')
 
-def metadata_handler(event, context):
+def metadata_upload(event, context):
 
     for x in event['Records']:
         try:
