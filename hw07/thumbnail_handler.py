@@ -16,7 +16,7 @@ def create_thumbnail(event, context):
         upload_bucket = upload_event['s3']['bucket']['name']
         object_key = unquote_plus(upload_event['s3']['object']['key'])
 
-        image_response = s3.get_object(Bucket=upload_bucket, Key=object_key)
+        image_response = s3.get_object(Bucket=upload_bucket, Key=(object_key))
         image_content = image_response['Body'].read()
 
         image = Image.open(io.BytesIO(image_content))
@@ -26,8 +26,8 @@ def create_thumbnail(event, context):
         image.save(resize, format=image.format)
         resize.seek(0)
 
-        new_key = f"{object_key}_thumbnail"
-        s3.put_object(Bucket='hw07-ryv20001-thumbnail', Key=new_key, Body=resize)
+        #new_key = f"{object_key}_thumbnail"
+        s3.put_object(Bucket='hw07-ryv20001-thumbnail', Key=object_key, Body=resize)
     
     return {
         'statusCode': 200,
